@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## [Unreleased]
+## [0.2.7]
 
 - **A command says whether it went through the safety gate:** every velocity command carries `gate`, `passed` for the ones of `POST /request` and the request step of a session (also its zero command) and `none` for the routes without a gate. The field is the optional one of the VelocityCommand contract of the SDK.
 
