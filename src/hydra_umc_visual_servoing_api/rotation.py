@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from hydra_umc_visual_servoing_api.finite import is_finite
 
 
 @dataclass(frozen=True)
@@ -33,7 +34,7 @@ class Quaternion:
 
     def normalized(self) -> "Quaternion":
         n = self.norm
-        if not math.isfinite(n) or n == 0.0:
+        if not is_finite(n) or n == 0.0:
             raise ValueError("a quaternion with no length has no orientation")
         return Quaternion(self.w / n, self.x / n, self.y / n, self.z / n)
 

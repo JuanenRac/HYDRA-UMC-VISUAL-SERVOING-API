@@ -21,7 +21,6 @@ for a genuinely malformed request body.
 from __future__ import annotations
 
 import json
-import math
 import secrets
 import threading
 import time
@@ -55,6 +54,7 @@ from .session import (
     ServoSession,
     SessionConfig,
 )
+from hydra_umc_visual_servoing_api.finite import is_finite
 
 # Servoing sessions the service keeps at the same time, and how long one may sit unused before it is dropped.
 MAX_SESSIONS = 8
@@ -81,7 +81,7 @@ def _number(body: dict, key: str, default: object) -> float:
         return default  # type: ignore[return-value]
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError(f"{key} must be a number, got {value!r}")
-    if not math.isfinite(value):
+    if not is_finite(value):
         raise ValueError(f"{key} must be finite, got {value!r}")
     return float(value)
 

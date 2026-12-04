@@ -34,6 +34,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .servo import VelocityCommand, _clamp_vector, _require_positive_finite
+from hydra_umc_visual_servoing_api.finite import is_finite
 
 CONFIG_ENV = "HYDRA_UMC_VISUAL_SERVOING_CONFIG"
 MIN_POINTS = 3
@@ -55,7 +56,7 @@ class IbvsPolicy:
     def __post_init__(self) -> None:
         if not isinstance(self.enabled, bool):
             raise IbvsError(f"ibvs.enabled must be true or false, got {self.enabled!r}")
-        if isinstance(self.damping, bool) or not isinstance(self.damping, (int, float)) or not math.isfinite(self.damping) or self.damping < 0:
+        if isinstance(self.damping, bool) or not isinstance(self.damping, (int, float)) or not is_finite(self.damping) or self.damping < 0:
             raise IbvsError(f"ibvs.damping must be a number that is not negative, got {self.damping!r}")
 
 
@@ -81,7 +82,7 @@ def _points(value: object, label: str) -> list[tuple[float, float]]:
         if not isinstance(point, (list, tuple)) or len(point) != 2:
             raise IbvsError(f"{label}[{index}]: expected [x, y]")
         for number in point:
-            if isinstance(number, bool) or not isinstance(number, (int, float)) or not math.isfinite(number) or abs(number) > MAX_COORDINATE:
+            if isinstance(number, bool) or not isinstance(number, (int, float)) or not is_finite(number) or abs(number) > MAX_COORDINATE:
                 raise IbvsError(f"{label}[{index}]: coordinates must be finite numbers within +-{MAX_COORDINATE:g} (normalized image coordinates)")
         out.append((float(point[0]), float(point[1])))
     return out
@@ -93,7 +94,7 @@ def _depths(value: object, count: int) -> list[float]:
         raise IbvsError(f"depth: expected one value or {count} values")
     out: list[float] = []
     for number in values:
-        if isinstance(number, bool) or not isinstance(number, (int, float)) or not math.isfinite(number) or not MIN_DEPTH <= number <= MAX_DEPTH:
+        if isinstance(number, bool) or not isinstance(number, (int, float)) or not is_finite(number) or not MIN_DEPTH <= number <= MAX_DEPTH:
             raise IbvsError(f"depth must be finite and between {MIN_DEPTH:g} and {MAX_DEPTH:g} metres")
         out.append(float(number))
     return out
@@ -156,7 +157,7 @@ def compute_ibvs_command(
     normal = [[sum(rows[k][i] * rows[k][j] for k in range(len(rows))) + (damping if i == j else 0.0) for j in range(6)] for i in range(6)]
     rhs = [-gain * sum(rows[k][i] * error[k] for k in range(len(rows))) for i in range(6)]
     velocity = _solve(normal, rhs)
-    if not all(math.isfinite(v) for v in velocity):
+    if not all(is_finite(v) for v in velocity):
         raise IbvsError("the velocity command is not finite; the inputs are too extreme")
     linear = _clamp_vector(tuple(velocity[:3]), max_linear_speed)
     angular = _clamp_vector(tuple(velocity[3:]), max_angular_speed)

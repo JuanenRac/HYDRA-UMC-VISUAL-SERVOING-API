@@ -16,10 +16,10 @@ before, unless the service was started with `--require-contract`.
 """
 from __future__ import annotations
 
-import math
 import re
 from datetime import datetime
 from typing import Any
+from hydra_umc_visual_servoing_api.finite import is_finite
 
 SCHEMA_VERSION = "1.0"
 SAFETY_STATES: tuple[str, ...] = ("READY", "INHIBITED", "FAULT", "SAFE_STOP")
@@ -56,7 +56,7 @@ def _fields(payload: Any, required: tuple[str, ...], optional: tuple[str, ...], 
 
 def _real(payload: dict, name: str, low: float | None = None, high: float | None = None, *, above: bool = False) -> None:
     value = payload[name]
-    if type(value) not in (int, float) or not math.isfinite(value):
+    if type(value) not in (int, float) or not is_finite(value):
         raise ContractError(f"{name} must be a finite number")
     if low is not None and (value <= low if above else value < low):
         raise ContractError(f"{name} must be {'greater than' if above else 'at least'} {low}")
