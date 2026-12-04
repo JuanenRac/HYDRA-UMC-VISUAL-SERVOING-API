@@ -20,11 +20,12 @@ from dataclasses import dataclass
 
 from .orientation import OrientationPolicy, active_policy
 from .pose import Pose6D
+from hydra_umc_visual_servoing_api.finite import is_finite
 
 
 def _require_positive_finite(value: float, label: str) -> None:
     """Reject a bound that could create a reversed or non-finite command."""
-    if not math.isfinite(value) or value <= 0.0:
+    if not is_finite(value) or value <= 0.0:
         raise ValueError(f"{label} must be a finite positive value, got {value}")
 
 
@@ -37,7 +38,7 @@ def _require_all_finite(components: tuple[float, ...], label: str) -> None:
     subsequent clamp-scale division is NaN. Every real output this
     module hands back to a caller must be checked explicitly, not
     assumed."""
-    if not all(math.isfinite(c) for c in components):
+    if not all(is_finite(c) for c in components):
         raise ValueError(f"{label} is not finite ({components}) - inputs are too extreme to represent a real command")
 
 

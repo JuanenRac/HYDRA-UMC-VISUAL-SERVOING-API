@@ -14,9 +14,9 @@ angles are the earlier, deprecated way to read the orientation).
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-import math
 
 from .rotation import Quaternion
+from hydra_umc_visual_servoing_api.finite import is_finite
 
 
 class PoseParseError(ValueError):
@@ -53,7 +53,7 @@ class Pose6D:
 
     @classmethod
     def _from_seven(cls, values: list[float], text: str) -> "Pose6D":
-        if not all(math.isfinite(value) for value in values):
+        if not all(is_finite(value) for value in values):
             raise PoseParseError(f"pose values must be finite: {text!r}")
         q = Quaternion(values[3], values[4], values[5], values[6])
         if abs(q.norm - 1.0) > QUATERNION_TOLERANCE:
@@ -79,7 +79,7 @@ class Pose6D:
             values = [float(p) for p in parts]
         except ValueError as exc:
             raise PoseParseError(f"non-numeric value in pose {text!r}: {exc}") from exc
-        if not all(math.isfinite(value) for value in values):
+        if not all(is_finite(value) for value in values):
             raise PoseParseError(f"pose values must be finite: {text!r}")
         return cls(*values)  # type: ignore[arg-type]
 
@@ -144,7 +144,7 @@ class Pose6D:
             number = named[name]
             if isinstance(number, bool) or not isinstance(number, (int, float)):
                 raise PoseParseError(f"pose field {name} must be a number, not {type(number).__name__}")
-            if not math.isfinite(number):
+            if not is_finite(number):
                 raise PoseParseError(f"pose field {name} must be finite")
             values.append(float(number))
         return cls(*values)  # type: ignore[arg-type]

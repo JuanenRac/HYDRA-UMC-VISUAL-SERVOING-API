@@ -28,12 +28,12 @@ Two distinct block outcomes, not one generic "no":
 """
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass
 from enum import Enum
 
 from .pose import Pose6D
 from .servo import PoseError, VelocityCommand, compute_pose_error, compute_velocity_command
+from hydra_umc_visual_servoing_api.finite import is_finite
 
 
 def _require_finite_real(value: object, name: str) -> None:
@@ -43,7 +43,7 @@ def _require_finite_real(value: object, name: str) -> None:
     through both this module's own construction-time checks AND
     `authorize_correction()`'s own `data_age_ms > max_data_age_ms` gate,
     silently authorizing a correction from visual data whose real
-    freshness was unknown. `math.isfinite()` rejects NaN and
+    freshness was unknown. `is_finite()` rejects NaN and
     +/-Infinity explicitly, closing that gap for every numeric field
     this module trusts. `isinstance(value, bool)` is checked FIRST since
     bool is a subclass of int in Python - `0.0 <= True <= 1.0` is true
@@ -51,7 +51,7 @@ def _require_finite_real(value: object, name: str) -> None:
     confidence/age reading belongs would otherwise be silently accepted
     as `1.0`/`True`-as-1, a caller integration bug this raises loudly
     instead of authorizing on."""
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not is_finite(value):
         raise ValueError(f"{name} must be a real, finite number, got {value!r}")
 
 # The only SafetyState value that authorizes a correction - matches the

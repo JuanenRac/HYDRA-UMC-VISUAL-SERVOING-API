@@ -18,11 +18,11 @@ values and no token are written; the log is there to tune gains and limits, not 
 from __future__ import annotations
 
 import json
-import math
 import os
 import threading
 from dataclasses import dataclass
 from pathlib import Path
+from hydra_umc_visual_servoing_api.finite import is_finite
 
 CONFIG_ENV = "HYDRA_UMC_VISUAL_SERVOING_CONFIG"
 
@@ -59,7 +59,7 @@ def load_servo_log_policy(path: str | os.PathLike[str] | None = None) -> ServoLo
 
 
 def _finite(value: float | None) -> float | None:
-    return value if value is not None and math.isfinite(value) else None
+    return value if value is not None and is_finite(value) else None
 
 
 def make_record(

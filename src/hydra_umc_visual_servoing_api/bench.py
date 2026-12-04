@@ -37,6 +37,7 @@ from .pose import Pose6D
 from .rotation import Quaternion
 from .session import ServoSession, SessionConfig
 from .servo import VelocityCommand, compute_pose_error
+from hydra_umc_visual_servoing_api.finite import is_finite
 
 MAX_STEPS = 200_000
 MAX_SWEEP = 50
@@ -63,13 +64,13 @@ def _section(config: dict, key: str, allowed: set[str]) -> dict:
 
 def _number(section: dict, key: str, default: float, low: float, high: float, *, low_open: bool = False) -> float:
     value = section.get(key, default)
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value > high or (value <= low if low_open else value < low):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not is_finite(value) or value > high or (value <= low if low_open else value < low):
         raise BenchError(f"{key} must be a number {'above' if low_open else 'from'} {low:g} and at most {high:g}")
     return float(value)
 
 
 def _pose(value: object, what: str) -> Pose6D:
-    if not isinstance(value, list) or len(value) != 6 or any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in value):
+    if not isinstance(value, list) or len(value) != 6 or any(isinstance(v, bool) or not isinstance(v, (int, float)) or not is_finite(v) for v in value):
         raise BenchError(f"{what} is a list of six finite numbers (x, y, z in meters; roll, pitch, yaw in radians)")
     return Pose6D(*[float(v) for v in value])  # type: ignore[arg-type]
 

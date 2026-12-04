@@ -13,8 +13,8 @@ is started (`serve --max-linear-speed ...`).
 """
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass
+from hydra_umc_visual_servoing_api.finite import is_finite
 
 DEFAULT_MIN_CONFIDENCE = 0.6
 DEFAULT_MAX_DATA_AGE_MS = 200.0
@@ -27,7 +27,7 @@ DEFAULT_MAX_SAFETY_AGE_MS = 1000.0
 
 
 def _finite_positive(value: float, name: str) -> None:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not is_finite(value) or value <= 0:
         raise ValueError(f"{name} must be a finite number greater than 0, got {value!r}")
 
 
@@ -46,7 +46,7 @@ class ServoLimits:
 
     def __post_init__(self) -> None:
         if isinstance(self.min_confidence, bool) or not isinstance(self.min_confidence, (int, float)) or not (
-            math.isfinite(self.min_confidence) and 0.0 <= self.min_confidence <= 1.0
+            is_finite(self.min_confidence) and 0.0 <= self.min_confidence <= 1.0
         ):
             raise ValueError(f"min_confidence must be within [0.0, 1.0], got {self.min_confidence!r}")
         _finite_positive(self.max_data_age_ms, "max_data_age_ms")

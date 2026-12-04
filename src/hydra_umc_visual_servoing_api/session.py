@@ -28,6 +28,7 @@ from dataclasses import dataclass
 from .orientation import active_policy
 from .pose import Pose6D
 from .servo import PoseError, VelocityCommand, compute_pose_error, compute_velocity_command
+from hydra_umc_visual_servoing_api.finite import is_finite
 
 ZERO = VelocityCommand(vx=0.0, vy=0.0, vz=0.0, wroll=0.0, wpitch=0.0, wyaw=0.0)
 
@@ -43,7 +44,7 @@ DEFAULT_ANGULAR_TOLERANCE = 0.01  # rad
 
 
 def _positive(value: float, name: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not is_finite(value) or value <= 0:
         raise ValueError(f"{name} must be a finite number greater than 0, got {value!r}")
     return float(value)
 
@@ -69,7 +70,7 @@ class SessionConfig:
             _positive(getattr(self, name), name)
         if not (isinstance(self.filter_alpha, (int, float)) and not isinstance(self.filter_alpha, bool) and 0.0 < self.filter_alpha <= 1.0):
             raise ValueError(f"filter_alpha must be in (0, 1], got {self.filter_alpha!r}")
-        if not (isinstance(self.hysteresis, (int, float)) and not isinstance(self.hysteresis, bool) and math.isfinite(self.hysteresis) and self.hysteresis >= 1.0):
+        if not (isinstance(self.hysteresis, (int, float)) and not isinstance(self.hysteresis, bool) and is_finite(self.hysteresis) and self.hysteresis >= 1.0):
             raise ValueError(f"hysteresis must be at least 1, got {self.hysteresis!r}")
         if self.gain * self.period_s > self.max_gain_period:
             raise ValueError(
@@ -153,7 +154,7 @@ class ServoSession:
 
     def update(self, current: Pose6D, target: Pose6D, now_s: float) -> SessionStep:
         cfg = self.config
-        if not math.isfinite(now_s):
+        if not is_finite(now_s):
             raise ValueError("now_s must be finite")
         if self._last_time is not None and now_s < self._last_time:
             raise ValueError("time went backwards")
