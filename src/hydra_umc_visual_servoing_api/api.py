@@ -55,6 +55,7 @@ from .session import (
     SessionConfig,
 )
 from hydra_umc_visual_servoing_api.finite import is_finite
+from hydra_umc_visual_servoing_api.host_guard import HostGuardMixin
 
 # Servoing sessions the service keeps at the same time, and how long one may sit unused before it is dropped.
 MAX_SESSIONS = 8
@@ -173,7 +174,7 @@ def resolve_safety_state(raw: object, *, max_age_ms: float, accept_legacy_string
     return state, None
 
 
-class Handler(HealthRouteMixin, MetricsHandlerMixin, BaseHTTPRequestHandler):
+class Handler(HostGuardMixin, HealthRouteMixin, MetricsHandlerMixin, BaseHTTPRequestHandler):
     server: "VisualServoingServer"
     metrics_service = "hydra-umc-visual-servoing-api"
 
