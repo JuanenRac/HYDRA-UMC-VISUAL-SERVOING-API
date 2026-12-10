@@ -19,6 +19,17 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlparse
 
+
+class _NoRedirects(urllib.request.HTTPRedirectHandler):
+    """A 3xx answer is an error, never a new request: urllib would copy the credential to whatever address the answer names."""
+
+    def redirect_request(self, *args: object, **kwargs: object) -> None:
+        return None
+
+
+_open_url = urllib.request.build_opener(_NoRedirects()).open
+
+
 DEFAULT_TIMEOUT_MS = 500.0
 STATE_PATH = "/state"
 # a SafetyState is a few hundred bytes; anything larger is not one
@@ -53,7 +64,7 @@ class SafetyZonesClient:
         if self.token:
             request.add_header("Authorization", f"Bearer {self.token}")
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout_s) as response:  # noqa: S310 - scheme checked above
+            with _open_url(request, timeout=self.timeout_s) as response:  # noqa: S310 - scheme checked above
                 raw = response.read(MAX_BODY_BYTES + 1)
         except urllib.error.HTTPError as exc:
             if exc.code == 404:

@@ -8,8 +8,8 @@ from __future__ import annotations
 
 import http.client
 import io
-import urllib.request
 
+from hydra_umc_visual_servoing_api import safety_source
 from hydra_umc_visual_servoing_api.safety_source import SafetyZonesClient
 
 
@@ -29,7 +29,7 @@ class CutAnswer(io.BytesIO):
 
 
 def test_a_cut_answer_means_not_reachable(monkeypatch):
-    monkeypatch.setattr(urllib.request, "urlopen", lambda *a, **k: CutAnswer())
+    monkeypatch.setattr(safety_source, "_open_url", lambda *a, **k: CutAnswer())
     state, why = SafetyZonesClient("http://127.0.0.1:1").latest_state()
     assert state is None
     assert "not reachable" in why
