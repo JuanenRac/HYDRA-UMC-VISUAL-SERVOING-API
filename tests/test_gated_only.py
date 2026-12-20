@@ -1,3 +1,5 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
 """--gated-only closes the routes without a safety state; --require-safety-zones refuses to start without SAFETY-ZONES."""
 from __future__ import annotations
 
