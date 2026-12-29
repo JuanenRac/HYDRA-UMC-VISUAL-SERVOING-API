@@ -1,0 +1,27 @@
+{
+  "screens": [
+    {
+      "file": "correct.png",
+      "alt": {
+        "en": "Pose correction",
+        "es": "Corrección de pose",
+        "fr": "Correction de pose",
+        "it": "Correzione della posa",
+        "de": "Posenkorrektur",
+        "zh": "位姿校正",
+        "ja": "姿勢の補正",
+        "pt": "Correção de pose"
+      },
+      "caption": {
+        "en": "`correct` computes the pose error and the velocity command towards the target.",
+        "es": "`correct` calcula el error de pose y la orden de velocidad hacia el objetivo.",
+        "fr": "`correct` calcule l'erreur de pose et la commande de vitesse vers la cible.",
+        "it": "`correct` calcola l'errore di posa e il comando di velocità verso il bersaglio.",
+        "de": "`correct` berechnet den Posenfehler und den Geschwindigkeitsbefehl zum Ziel.",
+        "zh": "`correct` 计算位姿误差以及朝向目标的速度指令。",
+        "ja": "`correct` は姿勢誤差と目標への速度指令を計算します。",
+        "pt": "`correct` calcula o erro de pose e o comando de velocidade em direção ao alvo."
+      }
+    }
+  ]
+}

@@ -25,7 +25,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-> **安全性とセキュリティの現状:** このエコシステムは認証された安全システムではありません。ハードウェアの E-STOP 経路、ファームウェアが強制する制限やインターロック、検証済みの動作コマンドはまだありません。ファームウェアイメージは CRC-32 と Ed25519 署名で検査し、リリースビルドは公開済みの開発用鍵を拒否します(リレーの先の URTC のブートローダーは共有鍵を使わなくなりました。メイン基板が公開鍵の表に対して Ed25519 のレコードを検証し、拡張ボードはメイン基板がそのイメージ自体を確認した場合にだけイメージをインストールします)。TLS と相互 TLS は任意で、既定では無効です。独自基板はまだ実装も試験もされていません。ここに書かれた内容を人の安全のために頼る前に、[セキュリティベースライン](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md)と[脅威モデル](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md)をお読みください。
+> **安全性とセキュリティの現状:** このエコシステムは認証された安全システムではありません。ハードウェアの E-STOP 経路、ファームウェアが強制する制限やインターロックはまだありません。動作コマンドで実機が動いたのは 3D プリンターとピックアンドプレース機だけで(CNC やレーザーは未実施)、ここでの停止はいずれも安全機能ではありません。ファームウェアイメージは CRC-32 と Ed25519 署名で検査し、リリースビルドは公開済みの開発用鍵を拒否します(リレーの先の URTC のブートローダーは共有鍵を使わなくなりました。メイン基板が公開鍵の表に対して Ed25519 のレコードを検証し、拡張ボードはメイン基板がそのイメージ自体を確認した場合にだけイメージをインストールします)。TLS と相互 TLS は任意で、既定では無効です。独自基板はまだ実装も試験もされていません。ここに書かれた内容を人の安全のために頼る前に、[セキュリティベースライン](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md)と[脅威モデル](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md)をお読みください。
 
 ---
 
@@ -125,6 +125,16 @@ flowchart LR
 
 **配備されるユニットでは安全判定が既定で有効（まだ未デプロイ）。** systemd ユニットは `HYDRA_UMC_SAFETY_ZONES_URL=http://127.0.0.1:8108` を設定し、サービスを `--safety-zones-url` 付きで起動します。そのため配備されたインスタンスは HYDRA-UMC-SAFETY-ZONES から判定を取得し、呼び出し側の `safety_state` を無視します。応答なし・エラー・古い判定は `INHIBITED` です。`/etc/hydra-umc/visual-servoing-api.env` でアドレスの変更や `HYDRA_UMC_SAFETY_ZONES_TOKEN` の追加ができます。手動で起動した場合、このオプションは指定しない限り無効のままです。
 
+## 🖼️ スクリーンショット
+
+テストベンチで架空のサンプルデータを使って撮影したもので、実際の設備は接続されていません。
+
+<p align="center">
+  <img src="images/screenshots/correct.png" alt="姿勢の補正" width="100%">
+</p>
+
+<p align="center"><em>`correct` は姿勢誤差と目標への速度指令を計算します。</em></p>
+
 ## 🚀 クイックスタート
 
 Python 3.10 以上が必要です。
@@ -212,7 +222,7 @@ HYDRA-UMC-VISUAL-SERVOING-API/
 ├── src/                             ソースコード（hydra_umc_visual_servoing_api パッケージ）
 ├── tests/                           実際の pytest スイート（pose、servo、authorization、hailo_runtime、api、CLI）
 ├── docs/                            ドキュメントと運動学理論
-├── images/                          メディアと図表
+├── images/                          README のバナーとスクリーンショット
 ├── configs/                         姿勢誤差の設定
 ├── systemd/                         サービスユニット
 ├── .github/                         CI ワークフローと Issue テンプレート
