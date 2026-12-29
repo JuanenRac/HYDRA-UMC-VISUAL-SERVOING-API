@@ -25,7 +25,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-> **Stand von Sicherheit (Safety) und Security:** Dieses Ökosystem ist kein zertifiziertes Sicherheitssystem. Es gibt noch keinen Hardware-E-STOP-Pfad, keine von der Firmware durchgesetzten Grenzen oder Verriegelungen und keinen verifizierten Bewegungsbefehl; Firmware-Images werden mit CRC-32 und einer Ed25519-Signatur geprüft, und ein Release-Build verweigert die veröffentlichten Entwicklungsschlüssel (die URTC-Bootloader hinter dem Relais verwenden keinen gemeinsamen Schlüssel mehr: die Hauptplatine prüft einen Ed25519-Eintrag gegen eine Tabelle öffentlicher Schlüssel, und eine Erweiterungsplatine installiert ein Abbild nur, wenn die Hauptplatine ihr genau dieses Abbild bestätigt hat); TLS und gegenseitiges TLS sind optional und standardmäßig aus; noch keine eigene Platine wurde bestückt oder getestet. Lesen Sie die [Sicherheitsbasis](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) und das [Bedrohungsmodell](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md), bevor Sie sich für die Sicherheit einer Person auf eine Aussage hier verlassen.
+> **Stand von Sicherheit (Safety) und Security:** Dieses Ökosystem ist kein zertifiziertes Sicherheitssystem. Es gibt noch keinen Hardware-E-STOP-Pfad, keine von der Firmware durchgesetzten Grenzen oder Verriegelungen; Bewegungsbefehle haben echte Maschinen nur an einem 3D-Drucker und einem Bestückungsautomaten bewegt (nicht an einer CNC oder einem Laser), und kein Stopp hier ist eine Sicherheitsfunktion; Firmware-Images werden mit CRC-32 und einer Ed25519-Signatur geprüft, und ein Release-Build verweigert die veröffentlichten Entwicklungsschlüssel (die URTC-Bootloader hinter dem Relais verwenden keinen gemeinsamen Schlüssel mehr: die Hauptplatine prüft einen Ed25519-Eintrag gegen eine Tabelle öffentlicher Schlüssel, und eine Erweiterungsplatine installiert ein Abbild nur, wenn die Hauptplatine ihr genau dieses Abbild bestätigt hat); TLS und gegenseitiges TLS sind optional und standardmäßig aus; noch keine eigene Platine wurde bestückt oder getestet. Lesen Sie die [Sicherheitsbasis](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) und das [Bedrohungsmodell](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md), bevor Sie sich für die Sicherheit einer Person auf eine Aussage hier verlassen.
 
 ---
 
@@ -125,6 +125,16 @@ flowchart LR
 
 **Sicherheitsurteil standardmäßig in der ausgelieferten Unit (noch nicht ausgerollt).** Die systemd-Unit setzt `HYDRA_UMC_SAFETY_ZONES_URL=http://127.0.0.1:8108` und startet den Dienst mit `--safety-zones-url`, sodass eine ausgelieferte Instanz das Urteil von HYDRA-UMC-SAFETY-ZONES übernimmt und den `safety_state` des Aufrufers ignoriert; keine Antwort, ein Fehler oder ein altes Urteil ergibt `INHIBITED`. `/etc/hydra-umc/visual-servoing-api.env` kann die Adresse ändern oder `HYDRA_UMC_SAFETY_ZONES_TOKEN` ergänzen. Von Hand gestartet, bleibt die Option aus, solange sie nicht angegeben wird.
 
+## 🖼️ Screenshots
+
+Aufgenommen auf einem Prüfstand mit erfundenen Beispieldaten und ohne eine echte Anlage dahinter.
+
+<p align="center">
+  <img src="images/screenshots/correct.png" alt="Posenkorrektur" width="100%">
+</p>
+
+<p align="center"><em>`correct` berechnet den Posenfehler und den Geschwindigkeitsbefehl zum Ziel.</em></p>
+
 ## 🚀 Schnellstart
 
 Benötigt Python 3.10 oder neuer.
@@ -212,7 +222,7 @@ HYDRA-UMC-VISUAL-SERVOING-API/
 ├── src/                             Quellcode (Paket hydra_umc_visual_servoing_api)
 ├── tests/                           Echte pytest-Suite (Pose, Servo, Authorization, hailo_runtime, api, CLI)
 ├── docs/                            Dokumentation und Kinematiktheorie
-├── images/                          Medien und Diagramme
+├── images/                          README-Banner und Screenshots
 ├── configs/                         Konfiguration des Orientierungsfehlers
 ├── systemd/                         Dienst-Unit
 ├── .github/                         CI-Workflow und Issue-Vorlagen

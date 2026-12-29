@@ -25,7 +25,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-> **Estado de seguridad física y de ciberseguridad:** este ecosistema no es un sistema de seguridad certificado. Todavía no existe una ruta de E-STOP por hardware, ni límites ni enclavamientos aplicados por el firmware, ni un comando de movimiento verificado; las imágenes de firmware se comprueban con CRC-32 y una firma Ed25519, y una compilación de versión rechaza las claves de desarrollo publicadas (los cargadores de URTC detrás del relé ya no usan una clave compartida: la placa principal verifica un registro Ed25519 contra una tabla de claves públicas, y una placa de expansión instala una imagen solo cuando la placa principal le ha confirmado esa imagen exacta); TLS y TLS mutuo son opcionales y están desactivados por defecto; aún no se ha poblado ni probado ninguna placa propia. Lee la [línea base de seguridad](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) y el [modelo de amenazas](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md) antes de fiarte de cualquier afirmación de aquí para la seguridad de una persona.
+> **Estado de seguridad física y de ciberseguridad:** este ecosistema no es un sistema de seguridad certificado. Todavía no existe una ruta de E-STOP por hardware, ni límites ni enclavamientos aplicados por el firmware; los comandos de movimiento solo han movido máquinas reales en una impresora 3D y en una máquina de pick and place (no en una CNC ni en un láser), y ninguna parada de aquí es una función de seguridad; las imágenes de firmware se comprueban con CRC-32 y una firma Ed25519, y una compilación de versión rechaza las claves de desarrollo publicadas (los cargadores de URTC detrás del relé ya no usan una clave compartida: la placa principal verifica un registro Ed25519 contra una tabla de claves públicas, y una placa de expansión instala una imagen solo cuando la placa principal le ha confirmado esa imagen exacta); TLS y TLS mutuo son opcionales y están desactivados por defecto; aún no se ha poblado ni probado ninguna placa propia. Lee la [línea base de seguridad](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) y el [modelo de amenazas](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md) antes de fiarte de cualquier afirmación de aquí para la seguridad de una persona.
 
 ---
 
@@ -125,6 +125,16 @@ flowchart LR
 
 **Veredicto de seguridad por defecto en la unidad desplegada (aún sin desplegar).** La unidad systemd fija `HYDRA_UMC_SAFETY_ZONES_URL=http://127.0.0.1:8108` y arranca el servicio con `--safety-zones-url`, de modo que una instancia desplegada toma el veredicto de HYDRA-UMC-SAFETY-ZONES e ignora el `safety_state` de quien llama; sin respuesta, con un error o con un veredicto antiguo el estado es `INHIBITED`. `/etc/hydra-umc/visual-servoing-api.env` puede cambiar la dirección o añadir `HYDRA_UMC_SAFETY_ZONES_TOKEN`. Ejecutado a mano, la opción sigue desactivada salvo que se indique.
 
+## 🖼️ Capturas de pantalla
+
+Capturadas en un banco de pruebas con datos de ejemplo inventados y sin ninguna instalación real detrás.
+
+<p align="center">
+  <img src="images/screenshots/correct.png" alt="Corrección de pose" width="100%">
+</p>
+
+<p align="center"><em>`correct` calcula el error de pose y la orden de velocidad hacia el objetivo.</em></p>
+
 ## 🚀 Inicio rápido
 
 Requiere Python 3.10 o superior.
@@ -211,7 +221,7 @@ HYDRA-UMC-VISUAL-SERVOING-API/
 ├── src/                             Código fuente (paquete hydra_umc_visual_servoing_api)
 ├── tests/                           Suite pytest real (pose, servo, authorization, hailo_runtime, api, CLI)
 ├── docs/                            Documentación y teoría cinemática
-├── images/                          Medios y diagramas
+├── images/                          Banner y capturas del README
 ├── configs/                         configuración del error de orientación
 ├── systemd/                         unidad de servicio
 ├── .github/                         flujo de CI y plantillas de incidencias

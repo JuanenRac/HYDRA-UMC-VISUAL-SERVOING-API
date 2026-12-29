@@ -25,7 +25,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-> **Estado de segurança (safety e security):** este ecossistema não é um sistema de segurança certificado. Ainda não existe um caminho de E-STOP por hardware, nem limites ou interlocks impostos pelo firmware, nem um comando de movimento verificado; as imagens de firmware são verificadas com CRC-32 e uma assinatura Ed25519, e uma compilação de versão recusa as chaves de desenvolvimento publicadas (os bootloaders do URTC atrás do relé já não usam uma chave partilhada: a placa principal verifica um registo Ed25519 contra uma tabela de chaves públicas, e uma placa de expansão só instala uma imagem quando a placa principal lhe confirmou essa imagem exata); TLS e TLS mútuo são opcionais e estão desativados por defeito; nenhuma placa própria foi ainda montada ou testada. Leia a [base de segurança](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) e o [modelo de ameaças](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md) antes de confiar em qualquer afirmação aqui para a segurança de uma pessoa.
+> **Estado de segurança (safety e security):** este ecossistema não é um sistema de segurança certificado. Ainda não existe um caminho de E-STOP por hardware, nem limites ou interlocks impostos pelo firmware; os comandos de movimento só moveram máquinas reais numa impressora 3D e numa máquina pick and place (não numa CNC nem num laser), e nenhuma paragem aqui é uma função de segurança; as imagens de firmware são verificadas com CRC-32 e uma assinatura Ed25519, e uma compilação de versão recusa as chaves de desenvolvimento publicadas (os bootloaders do URTC atrás do relé já não usam uma chave partilhada: a placa principal verifica um registo Ed25519 contra uma tabela de chaves públicas, e uma placa de expansão só instala uma imagem quando a placa principal lhe confirmou essa imagem exata); TLS e TLS mútuo são opcionais e estão desativados por defeito; nenhuma placa própria foi ainda montada ou testada. Leia a [base de segurança](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) e o [modelo de ameaças](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md) antes de confiar em qualquer afirmação aqui para a segurança de uma pessoa.
 
 ---
 
@@ -125,6 +125,16 @@ flowchart LR
 
 **Veredicto de segurança por predefinição na unidade instalada (ainda não implementada).** A unidade systemd define `HYDRA_UMC_SAFETY_ZONES_URL=http://127.0.0.1:8108` e arranca o serviço com `--safety-zones-url`, pelo que uma instância instalada toma o veredicto de HYDRA-UMC-SAFETY-ZONES e ignora o `safety_state` de quem chama; sem resposta, com um erro ou com um veredicto antigo é `INHIBITED`. `/etc/hydra-umc/visual-servoing-api.env` pode mudar o endereço ou acrescentar `HYDRA_UMC_SAFETY_ZONES_TOKEN`. Executado à mão, a opção continua desligada se não for indicada.
 
+## 🖼️ Capturas de ecrã
+
+Capturadas numa bancada de testes com dados de exemplo inventados e sem qualquer instalação real por trás.
+
+<p align="center">
+  <img src="images/screenshots/correct.png" alt="Correção de pose" width="100%">
+</p>
+
+<p align="center"><em>`correct` calcula o erro de pose e o comando de velocidade em direção ao alvo.</em></p>
+
 ## 🚀 Início rápido
 
 Requer Python 3.10 ou superior.
@@ -211,7 +221,7 @@ HYDRA-UMC-VISUAL-SERVOING-API/
 ├── src/                             Código-fonte (pacote hydra_umc_visual_servoing_api)
 ├── tests/                           Suite pytest real (pose, servo, autorização, hailo_runtime, api, CLI)
 ├── docs/                            Documentação e teoria cinemática
-├── images/                          Multimédia e diagramas
+├── images/                          Banner e capturas do README
 ├── configs/                         configuração do erro de orientação
 ├── systemd/                         unidade de serviço
 ├── .github/                         fluxo de CI e modelos de problemas
