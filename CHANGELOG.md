@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.3.0] - Command line screenshot and shared checks
+
 ### Added
 
 - A screenshot of the command line in the README, in the eight languages, from a real run with made-up sample data.
